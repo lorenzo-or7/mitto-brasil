@@ -1,0 +1,66 @@
+[
+  {
+    "id": "bourbon",
+    "name": "Bourbon Hotéis & Resorts",
+    "src": "assets/clients/bourbon.webp",
+    "w": 220,
+    "h": 220,
+    "shape": "square"
+  },
+  {
+    "id": "viena",
+    "name": "Viena",
+    "src": "assets/clients/viena.webp",
+    "w": 244,
+    "h": 57,
+    "shape": "mark"
+  },
+  {
+    "id": "rascal",
+    "name": "Ráscal",
+    "src": "assets/clients/rascal.webp",
+    "w": 121,
+    "h": 121,
+    "shape": "round"
+  },
+  {
+    "id": "hilton",
+    "name": "Hilton Hotels & Resorts",
+    "src": "assets/clients/hilton.webp",
+    "w": 294,
+    "h": 220,
+    "shape": "mark"
+  },
+  {
+    "id": "q-maria",
+    "name": "Q Maria",
+    "src": "assets/clients/q-maria.webp",
+    "w": 520,
+    "h": 220,
+    "shape": "mark"
+  },
+  {
+    "id": "varandas",
+    "name": "Varanda's Restaurante Lounge",
+    "src": "assets/clients/varandas.webp",
+    "w": 220,
+    "h": 220,
+    "shape": "round"
+  },
+  {
+    "id": "graal",
+    "name": "Graal",
+    "src": "assets/clients/graal.webp",
+    "w": 215,
+    "h": 220,
+    "shape": "mark"
+  },
+  {
+    "id": "fasano",
+    "name": "Fasano",
+    "src": "assets/clients/fasano.webp",
+    "w": 222,
+    "h": 220,
+    "shape": "square"
+  }
+]

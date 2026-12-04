@@ -1,0 +1,206 @@
+/* ===================================================================
+   Hero: varredura de sabores, palavra monumental, frutas em camadas.
+   A garrafa 3D vive no canvas fixo (z 5), entre os slides de fundo
+   (z 1–4) e a camada de frutas frontais (z 6).
+   =================================================================== */
+.hero {
+  position: relative;
+  height: 100vh; height: 100svh;
+  min-height: 600px;
+  overflow: clip;
+  color: var(--f-ink);
+  touch-action: pan-y;
+  isolation: auto;
+  background: var(--f-bg);
+  transition: background 0s 0.5s;
+}
+.hero-stage, .hero-front { position: absolute; inset: 0; pointer-events: none; }
+.hero-stage { z-index: 1; }
+.hero-front { z-index: var(--z-over-stage); }
+/* cada slide é uma janela: o externo recorta (overflow) e translada; o interno contra-translada.
+   A varredura fica 100% em transform composto, sem clip-path nem repintura por quadro. */
+.hero-slide, .hero-front-slide { position: absolute; inset: 0; visibility: hidden; overflow: hidden; contain: layout paint; }
+.hero-slide.is-on, .hero-front-slide.is-on { visibility: visible; }
+.hero-slide__in { position: absolute; inset: 0; }
+.is-wiping, .is-wiping > .hero-slide__in { will-change: transform; }
+
+/* fundo: cor do sabor com luz de estúdio suave atrás da garrafa */
+.hero-bg {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(60% 55% at 50% 50%, var(--f-light) 0%, transparent 70%),
+    linear-gradient(180deg, var(--f-bg) 0%, var(--f-bg) 55%, var(--f-deep) 130%);
+}
+/* grão finíssimo: uma camada estática única sobre todos os slides (rasterizada uma vez) */
+.hero-grain {
+  position: absolute; inset: 0; opacity: 0.07; mix-blend-mode: multiply; pointer-events: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .1 0 0 0 0 .1 0 0 0 0 .2 0 0 0 .9 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+
+/* palavra monumental atrás da garrafa */
+.hero-word {
+  position: absolute; left: 50%; top: 50%;
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: var(--word-size, 22vw);
+  line-height: 1;
+  padding: 0.04em 0.02em 0.12em;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  text-transform: uppercase;
+  transform: translate(calc(-50% + var(--o-word, 0px)), -52%);
+  background: linear-gradient(180deg, var(--f-word-a) 0%, var(--f-word-b) 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent;
+  user-select: none;
+}
+
+/* peças de fruta: coordenadas no quadro de referência 1440×900 (mobile 390×844) */
+.hero-pieces { position: absolute; inset: 0; }
+.piece {
+  --u: min(100vw / 1440, 100svh / 900);
+  position: absolute;
+  left: calc(var(--cx) * 100vw / 1440);
+  top: calc(var(--cy) * 100svh / 900);
+  width: calc(var(--w) * var(--u));
+  transform: translate(-50%, -50%) translateX(var(--o-fruit, 0px)) rotate(var(--rot));
+}
+.piece img { width: 100%; height: auto; }
+/* flutuação ambiente só no slide visível (slides ocultos não animam nem ocupam camadas) */
+.is-on .piece img { animation: bob var(--bob, 5s) ease-in-out var(--bob-delay, 0s) infinite alternate; }
+.is-wiping .piece { will-change: transform; }
+.piece--near { transform: translate(-50%, -50%) translateX(var(--o-near, 0px)) rotate(var(--rot)); }
+.piece--fg { transform: translate(-50%, -50%) translateX(var(--o-foreground, 0px)) rotate(var(--rot)); }
+@keyframes bob { from { transform: translateY(-1.2%) rotate(-1.2deg); } to { transform: translateY(1.4%) rotate(1.4deg); } }
+
+/* sombra de contato sob a garrafa */
+.hero-shadow {
+  position: absolute; left: 50%;
+  top: calc(53% + min(70vh, 790px) * var(--bottle-scale) * 0.5);
+  width: calc(min(70vh, 790px) * var(--bottle-scale) * var(--bottle-aspect) * 1.6);
+  height: calc(min(70vh, 790px) * 0.05);
+  transform: translate(calc(-50% + var(--o-shadow, 0px)), -50%);
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--f-deep) 70%, transparent), transparent);
+  opacity: 0.7;
+}
+
+/* garrafa 2D (fallback sem WebGL e movimento reduzido) */
+.hero-bottle-2d {
+  position: absolute; left: 50%; top: 53%;
+  height: calc(min(70vh, 790px) * var(--bottle-scale));
+  width: auto; max-width: none;
+  transform: translate(calc(-50% + var(--o-bottle, 0px)), -50%);
+  filter: drop-shadow(0 30px 40px color-mix(in srgb, var(--f-deep) 45%, transparent));
+}
+html.stage-3d .hero-bottle-2d { visibility: hidden; }
+
+/* ---------------------------------------------------------- interface */
+.hero-ui {
+  position: absolute; inset: 0; z-index: 8;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: 1fr auto auto;
+  padding: calc(var(--nav-h) + var(--s-5)) var(--gutter) var(--s-6);
+  pointer-events: none;
+}
+.hero-ui > * { pointer-events: auto; }
+.hero-signature {
+  grid-column: 1; grid-row: 1; align-self: start;
+  display: inline-flex; align-items: center; gap: 12px; justify-self: start;
+  font-size: var(--fs-xs); font-weight: 600; letter-spacing: var(--tracking-caps); text-transform: uppercase;
+  color: var(--f-ink-soft);
+  pointer-events: none;
+}
+.hero-signature__star { color: var(--f-accent); }
+
+.hero-info { grid-column: 1; grid-row: 2; align-self: end; max-width: 380px; }
+.hero-info__inner { animation: infoIn 640ms var(--ease-out) both; animation-delay: 380ms; }
+@keyframes infoIn { from { opacity: 0; transform: translateY(12px); } }
+.hero-title { font-family: var(--font-display); font-weight: 500; font-size: clamp(1.6rem, 1.1rem + 1.4vw, 2.4rem); line-height: 1.05; letter-spacing: -0.01em; }
+.hero-note { margin-top: var(--s-3); font-size: var(--fs-sm); line-height: 1.55; color: var(--f-ink-soft); max-width: 34ch; }
+.hero-volume { display: block; margin-top: var(--s-2); font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--f-ink); }
+.btn--hero { margin-top: var(--s-5); --btn-bg: var(--f-ink); --btn-fg: var(--f-bg); --btn-bd: var(--f-ink); }
+.btn--hero:hover { --btn-bg: transparent; --btn-fg: var(--f-ink); }
+
+.hero-controls {
+  grid-column: 2; grid-row: 2; align-self: end; justify-self: end;
+  display: grid; justify-items: end; gap: var(--s-4);
+}
+.hero-counter { display: flex; align-items: center; gap: 12px; font-variant-numeric: tabular-nums; font-size: var(--fs-sm); font-weight: 600; letter-spacing: 0.08em; }
+.hero-counter__all { color: var(--f-ink-soft); }
+.hero-counter__line { position: relative; width: 120px; height: 1px; background: color-mix(in srgb, var(--f-ink) 28%, transparent); overflow: hidden; }
+.hero-counter__fill { position: absolute; inset: 0; background: var(--f-ink); transform: scaleX(0); transform-origin: left; }
+.hero-counter__fill.is-running { animation: fill 7000ms linear forwards; }
+@keyframes fill { to { transform: scaleX(1); } }
+.hero-tabs { display: flex; gap: 2px; flex-wrap: wrap; justify-content: flex-end; }
+.hero-tab {
+  position: relative; min-height: 40px; padding: 0 10px;
+  font-size: var(--fs-xs); font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--f-ink-soft); transition: color var(--t-fast);
+}
+.hero-tab::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 6px; height: 1px; background: currentColor; transform: scaleX(0); transition: transform var(--t-mid) var(--ease-out); }
+.hero-tab:hover { color: var(--f-ink); }
+.hero-tab.is-active { color: var(--f-ink); }
+.hero-tab.is-active::after { transform: scaleX(1); }
+.hero-arrows { display: flex; gap: var(--s-2); }
+
+.hero-scroll {
+  grid-column: 1 / -1; grid-row: 3; justify-self: center; margin-top: var(--s-4);
+  display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 12px;
+  font-size: var(--fs-xs); letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; color: var(--f-ink-soft);
+}
+.hero-scroll svg { animation: nudge 2.4s var(--ease-ui) infinite; }
+.hero-scroll:hover { color: var(--f-ink); }
+@keyframes nudge { 0%, 60%, 100% { transform: none; } 30% { transform: translateY(4px); } }
+
+/* ---------------------------------------------------------- tablet */
+@media (max-width: 1100px) and (min-width: 760px) {
+  .hero-info { max-width: 300px; }
+  .hero-tabs { display: none; }
+  .piece--desktop { display: none; }
+}
+
+/* ---------------------------------------------------------- mobile */
+@media (max-width: 759px) {
+  .hero { min-height: 640px; }
+  .piece {
+    --u: calc(100vw / 390);
+    left: calc(var(--mcx) * 100vw / 390);
+    top: calc(var(--mcy) * 100svh / 844);
+    width: calc(var(--mw) * var(--u));
+  }
+  .piece--desktop { display: none; }
+  .hero-word { top: 40%; }
+  .hero-shadow {
+    top: calc(50% + min(50vh, 128vw) * var(--bottle-scale) * 0.5);
+    width: calc(min(50vh, 128vw) * var(--bottle-scale) * var(--bottle-aspect) * 1.6);
+    height: calc(min(50vh, 128vw) * 0.05);
+  }
+  .hero-bottle-2d { top: 50%; height: calc(min(50vh, 128vw) * var(--bottle-scale)); }
+  .hero-ui {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto 1fr auto auto;
+    padding: calc(var(--nav-h) + var(--s-3)) var(--gutter) max(var(--s-4), env(safe-area-inset-bottom));
+    row-gap: var(--s-4);
+  }
+  .hero-signature { grid-column: 1; justify-self: center; }
+  .hero-info { grid-column: 1; grid-row: 3; max-width: none; }
+  .hero-info__inner { display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: var(--s-3); }
+  .hero-title { font-size: 1.4rem; grid-column: 1; }
+  .hero-note { grid-column: 1; margin-top: 4px; }
+  .hero-note > :not(.hero-volume) { display: none; }
+  .hero-note { font-size: 0; max-width: none; }
+  .hero-volume { margin-top: 0; font-size: 11px; }
+  .btn--hero { grid-column: 2; grid-row: 1 / span 2; margin-top: 0; min-height: 44px; padding: 0 1em; white-space: nowrap; }
+  .hero-controls { grid-column: 1; grid-row: 4; justify-self: stretch; display: flex; align-items: center; justify-content: space-between; padding-right: 64px; gap: var(--s-3); }
+  .hero-tabs { display: none; }
+  .hero-counter__line { width: 48px; }
+  .round-btn { width: 44px; height: 44px; }
+  .hero-scroll { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .piece img, .hero-scroll svg { animation: none; }
+  .hero-info__inner { animation: none; }
+}

@@ -1,0 +1,93 @@
+/* ===================================================================
+   MITTO BRASIL — tokens
+   Paleta institucional V2: creme quente e areia como superfícies, azul
+   profundo Mitto como contraponto, dourado só como detalhe. Sem preto ou
+   branco puros; texto secundário ajustado para AA sobre o creme.
+   =================================================================== */
+:root {
+  /* marca */
+  --navy-950: #100F24;
+  --navy-900: #15142D;
+  --navy: #1B1A38;
+  --navy-700: #2B2A52;
+  --navy-500: #4B4A78;
+  --gold: #C9A24F;
+  --gold-soft: #DCC28A;
+  --gold-deep: #7D5F24; /* dourado de texto: AA sobre creme */
+  --cream: #E8E0D0;   /* creme quente: superfície principal */
+  --cream-2: #D8CEBC; /* areia: poços, caixas, faixas */
+  --paper: #EEE8DC;   /* papel: base clara, um passo acima do creme */
+  --field: #F4EFE6;   /* campos e cartões elevados */
+  --sand: #D8CEBC;
+  --ink: #1B1A38;
+  --ink-2: #3D3C5C;
+  --ink-3: #59587A;
+  --line: rgba(27, 26, 56, 0.13);
+  --line-strong: rgba(27, 26, 56, 0.28);
+  --on-navy: #EDE6D8;
+  --on-navy-2: rgba(237, 230, 216, 0.74);
+  --line-navy: rgba(237, 230, 216, 0.16);
+
+  /* estados */
+  --ok: #2F6B4A;
+  --warn: #9C6A12;
+  --error: #A8322A;
+  --focus: #C9A24F;
+
+  /* tipografia */
+  --font-display: 'Playfair Display Variable', 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-ui: 'DM Sans Variable', 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: clamp(1.25rem, 1.05rem + 0.6vw, 1.5rem);
+  --fs-display-md: clamp(1.9rem, 1.3rem + 2.2vw, 3.1rem);
+  --fs-display-lg: clamp(2.4rem, 1.4rem + 3.6vw, 4.6rem);
+  --fs-display-xl: clamp(2.8rem, 1.4rem + 5.4vw, 6.6rem);
+  --tracking-caps: 0.16em;
+
+  /* espaço */
+  --s-1: 0.25rem;
+  --s-2: 0.5rem;
+  --s-3: 0.75rem;
+  --s-4: 1rem;
+  --s-5: 1.5rem;
+  --s-6: 2rem;
+  --s-7: 3rem;
+  --s-8: 4.5rem;
+  --s-9: clamp(4.5rem, 3rem + 6vw, 8.5rem);
+  --gutter: clamp(1.25rem, 0.6rem + 2.8vw, 3.5rem);
+  --maxw: 1320px;
+  --nav-h: 76px;
+
+  /* forma */
+  /* superfície neutra única dos packshots (catálogo, PDP, kit, carrinho, busca) */
+  --surface: #EFEAE1;
+  --surface-line: rgba(27, 26, 56, 0.07);
+  --r-sm: 4px;
+  --r-md: 8px;
+  --r-lg: 14px;
+  --r-pill: 999px;
+  --shadow-1: 0 1px 2px rgba(16, 15, 36, 0.06), 0 6px 18px rgba(16, 15, 36, 0.06);
+  --shadow-2: 0 18px 50px rgba(16, 15, 36, 0.18);
+
+  /* movimento */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-ui: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --t-fast: 180ms;
+  --t-mid: 320ms;
+  --t-slow: 620ms;
+
+  /* camadas: o canvas fica entre os fundos das seções e o conteúdo interativo */
+  --z-stage: 5;
+  --z-over-stage: 6;
+  --z-band: 7;
+  --z-nav: 50;
+  --z-float: 60;
+  --z-overlay: 100;
+}
+
+@media (max-width: 759px) {
+  :root { --nav-h: 64px; }
+}

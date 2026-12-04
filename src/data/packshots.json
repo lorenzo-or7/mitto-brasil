@@ -1,0 +1,204 @@
+{
+  "frame": {
+    "w": 400,
+    "h": 625
+  },
+  "items": {
+    "laranja": {
+      "volume": "300ml",
+      "sourcePx": 768,
+      "box": {
+        "x": 0.3125,
+        "y": 0.2496,
+        "w": 0.3775,
+        "h": 0.7008
+      },
+      "upscale": 0.62,
+      "detail": {
+        "w": 446,
+        "h": 807
+      }
+    },
+    "uva": {
+      "volume": "1l",
+      "sourcePx": 600,
+      "box": {
+        "x": 0.2625,
+        "y": 0.0496,
+        "w": 0.4775,
+        "h": 0.9008
+      },
+      "upscale": 1,
+      "detail": {
+        "w": 456,
+        "h": 775
+      }
+    },
+    "manga": {
+      "volume": "1l",
+      "sourcePx": 600,
+      "box": {
+        "x": 0.265,
+        "y": 0.0496,
+        "w": 0.47,
+        "h": 0.9008
+      },
+      "upscale": 0.97,
+      "detail": {
+        "w": 464,
+        "h": 755
+      }
+    },
+    "maracuja": {
+      "volume": "1l",
+      "sourcePx": 600,
+      "box": {
+        "x": 0.26,
+        "y": 0.0496,
+        "w": 0.4825,
+        "h": 0.9008
+      },
+      "upscale": 1.09,
+      "detail": {
+        "w": 461,
+        "h": 742
+      }
+    },
+    "tangerina": {
+      "volume": "1l",
+      "sourcePx": 600,
+      "box": {
+        "x": 0.26,
+        "y": 0.0496,
+        "w": 0.4825,
+        "h": 0.9008
+      },
+      "upscale": 1.09,
+      "detail": {
+        "w": 452,
+        "h": 750
+      }
+    },
+    "banana": {
+      "volume": "1l",
+      "sourcePx": 600,
+      "box": {
+        "x": 0.255,
+        "y": 0.0496,
+        "w": 0.4925,
+        "h": 0.9008
+      },
+      "upscale": 1.04
+    },
+    "caju": {
+      "volume": "1l",
+      "sourcePx": 600,
+      "box": {
+        "x": 0.26,
+        "y": 0.0496,
+        "w": 0.48,
+        "h": 0.9008
+      },
+      "upscale": 1.09
+    },
+    "maca": {
+      "volume": "1l",
+      "sourcePx": 600,
+      "box": {
+        "x": 0.25,
+        "y": 0.0496,
+        "w": 0.5,
+        "h": 0.9008
+      },
+      "upscale": 1.04
+    },
+    "pessego": {
+      "volume": "1l",
+      "sourcePx": 600,
+      "box": {
+        "x": 0.26,
+        "y": 0.0496,
+        "w": 0.4825,
+        "h": 0.9008
+      },
+      "upscale": 1.09
+    },
+    "tomate": {
+      "volume": "1l",
+      "sourcePx": 600,
+      "box": {
+        "x": 0.265,
+        "y": 0.0496,
+        "w": 0.47,
+        "h": 0.9008
+      },
+      "upscale": 1.09
+    },
+    "agua-de-coco": {
+      "volume": "1l",
+      "sourcePx": 600,
+      "box": {
+        "x": 0.26,
+        "y": 0.0496,
+        "w": 0.48,
+        "h": 0.9008
+      },
+      "upscale": 1.09
+    },
+    "soda-detox": {
+      "volume": "300ml",
+      "sourcePx": 768,
+      "box": {
+        "x": 0.32,
+        "y": 0.2496,
+        "w": 0.36,
+        "h": 0.7008
+      },
+      "upscale": 0.62
+    },
+    "soda-frutas-vermelhas": {
+      "volume": "300ml",
+      "sourcePx": 768,
+      "box": {
+        "x": 0.3175,
+        "y": 0.2496,
+        "w": 0.365,
+        "h": 0.7008
+      },
+      "upscale": 0.62
+    },
+    "soda-tropical": {
+      "volume": "300ml",
+      "sourcePx": 768,
+      "box": {
+        "x": 0.32,
+        "y": 0.2496,
+        "w": 0.3625,
+        "h": 0.7008
+      },
+      "upscale": 0.62
+    },
+    "cha-energia": {
+      "volume": "1l",
+      "sourcePx": 600,
+      "box": {
+        "x": 0.26,
+        "y": 0.0496,
+        "w": 0.48,
+        "h": 0.9008
+      },
+      "upscale": 1.08
+    },
+    "juice-protein": {
+      "volume": "300ml",
+      "sourcePx": 800,
+      "box": {
+        "x": 0.295,
+        "y": 0.2496,
+        "w": 0.4125,
+        "h": 0.7008
+      },
+      "upscale": 0.68
+    }
+  }
+}
